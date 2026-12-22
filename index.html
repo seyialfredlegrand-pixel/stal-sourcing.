@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAL Sourcing — Mise en Relation B2B</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #0a3642;
+      --accent: #e36414;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .nav {
+      max-width: 960px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.4px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 3.5rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 1.85rem;
+      max-width: 720px;
+      margin: 0 auto 1rem;
+      line-height: 1.25;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 1.75rem;
+      color: #e6f2f5;
+      font-size: 1rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid #fff; }
+    .btn-wa { background: #1ea851; color: #fff; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--primary-dark); }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #e6f2f5;
+      color: var(--primary);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    label { font-size: 0.9rem; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .honeypot { display: none; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">STAL Sourcing</div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-fr="Connecter les fournisseurs du monde aux besoins réels de notre région"
+        data-en="Connecting global suppliers with real demand in our region">
+      Connecter les fournisseurs du monde aux besoins réels de notre région
+    </h1>
+    <p data-fr="STAL Sourcing identifie les articles et équipements manquants dans le Nord-Cameroun (avec une ambition d'expansion régionale) et facilite la mise en relation directe avec des commerçants et fabricants internationaux."
+       data-en="STAL Sourcing identifies in-demand products and equipment currently missing in Northern Cameroon (with regional expansion plans) and connects directly with international suppliers and manufacturers.">
+      STAL Sourcing identifie les articles et équipements manquants dans le Nord-Cameroun (avec une ambition d'expansion régionale) et facilite la mise en relation directe avec des commerçants et fabricants internationaux.
+    </p>
+    <div class="cta-group">
+      <a href="#contact" class="btn btn-accent" data-fr="Proposer un produit" data-en="Submit a product">Proposer un produit</a>
+      <a href="#besoins" class="btn btn-outline" data-fr="Voir les besoins" data-en="View demand">Voir les besoins</a>
+    </div>
+  </section>
+
+  <main>
+
+    <section id="besoins">
+      <h2 data-fr="Catégories & besoins en cours d'identification"
+          data-en="Categories & demand currently being mapped">
+        Catégories &amp; besoins en cours d'identification
+      </h2>
+      <p class="note"
+         data-fr="Exemples provisoires : cette liste évolue chaque semaine selon les demandes locales."
+         data-en="Preliminary examples: this list is updated regularly based on local demand.">
+        Exemples provisoires : cette liste évolue chaque semaine selon les demandes locales.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge" data-fr="En recherche" data-en="Sourcing">En recherche</span>
+          <h3 data-fr="Pièces & matériel technique" data-en="Technical parts & equipment">Pièces &amp; matériel technique</h3>
+          <p data-fr="Équipements électriques, énergie solaire, pièces de rechange et outillage professionnel fiables."
+             data-en="Electrical equipment, solar gear, reliable spare parts, and professional tools.">
+            Équipements électriques, énergie solaire, pièces de rechange et outillage professionnel fiables.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" data-fr="Ouvert aux offres" data-en="Open to offers">Ouvert aux offres</span>
+          <h3 data-fr="Articles du quotidien" data-en="Everyday goods">Articles du quotidien</h3>
+          <p data-fr="Produits rares ou difficiles à trouver localement, destinés aux commerçants et particuliers."
+             data-en="Hard-to-find local goods aimed at retailers and end customers.">
+            Produits rares ou difficiles à trouver localement, destinés aux commerçants et particuliers.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" data-fr="Expansion future" data-en="Future expansion">Expansion future</span>
+          <h3 data-fr="Autres secteurs B2B" data-en="Other B2B sectors">Autres secteurs B2B</h3>
+          <p data-fr="Toute proposition pertinente présentant un bon rapport qualité-prix et une logistique possible."
+             data-en="Any relevant proposal offering strong value for money and feasible logistics.">
+            Toute proposition pertinente présentant un bon rapport qualité-prix et une logistique possible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comment">
+      <h2 data-fr="Comment ça marche ?" data-en="How it works">Comment ça marche ?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-fr="1. Vous présentez votre offre" data-en="1. Share your offer">1. Vous présentez votre offre</h3>
+          <p data-fr="Envoyez le type d'article, le prix indicatif et la quantité minimale (MOQ)."
+             data-en="Send the product type, indicative pricing, and minimum order quantity (MOQ).">
+            Envoyez le type d'article, le prix indicatif et la quantité minimale (MOQ).
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-fr="2. Étude du besoin local" data-en="2. Local demand check">2. Étude du besoin local</h3>
+          <p data-fr="Je vérifie la demande réelle sur le terrain et les conditions de transport."
+             data-en="We validate real local demand and review shipping/import feasibility.">
+            Je vérifie la demande réelle sur le terrain et les conditions de transport.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-fr="3. Mise en relation directe" data-en="3. Direct connection">3. Mise en relation directe</h3>
+          <p data-fr="On valide les modalités ensemble et on avance étape par étape en toute transparence."
+             data-en="We agree on terms together and move forward step by step with full transparency.">
+            On valide les modalités ensemble et on avance étape par étape en toute transparence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 data-fr="Proposer un article ou devenir partenaire"
+          data-en="Submit a product or become a partner">
+        Proposer un article ou devenir partenaire
+      </h2>
+
+      <form id="contactForm" onsubmit="return sendWhatsApp(event)">
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" />
+
+        <div>
+          <label for="name" data-fr="Nom / Entreprise" data-en="Name / Company">Nom / Entreprise</label>
+          <input type="text" id="name" required placeholder="Ex : Global Trade Ltd" />
+        </div>
+
+        <div>
+          <label for="country" data-fr="Pays / Ville" data-en="Country / City">Pays / Ville</label>
+          <input type="text" id="country" required placeholder="Ex : Chine, Turquie, France..." />
+        </div>
+
+        <div>
+          <label for="category" data-fr="Catégorie de produit" data-en="Product category">Catégorie de produit</label>
+          <select id="category">
+            <option value="Technique / Energie">Technique / Énergie</option>
+            <option value="Articles du quotidien">Articles du quotidien</option>
+            <option value="Autre">Autre / Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message" data-fr="Détails de l'offre (article, prix, MOQ)" data-en="Offer details (product, price, MOQ)">
+            Détails de l'offre (article, prix, MOQ)
+          </label>
+          <textarea id="message" rows="4" required placeholder="Décrivez brièvement ce que vous proposez..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-wa"
+                data-fr="Envoyer via WhatsApp"
+                data-en="Send via WhatsApp">
+          Envoyer via WhatsApp
+        </button>
+      </form>
+
+      <p class="note"
+         data-fr="Aucun paiement ne transite sur ce site. Tous les échanges se font directement."
+         data-en="No payments are processed on this website. All discussions happen directly.">
+        Aucun paiement ne transite sur ce site. Tous les échanges se font directement.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 STAL Sourcing — Garoua, Cameroun</p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "237659825900";
+
+    let currentLang = "fr";
+
+    function toggleLang() {
+      currentLang = currentLang === "fr" ? "en" : "fr";
+      document.documentElement.lang = currentLang;
+      document.getElementById("langToggle").textContent = currentLang === "fr" ? "EN" : "FR";
+
+      document.querySelectorAll("[data-fr]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
+    }
+
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      if (document.querySelector(".honeypot").value !== "") return false;
+
+      const name = document.getElementById("name").value.trim();
+      const country = document.getElementById("country").value.trim();
+      const category = document.getElementById("category").value;
+      const message = document.getElementById("message").value.trim();
+
+      const text =
+        "Bonjour STAL Sourcing,\n" +
+        "• Nom/Entreprise : " + name + "\n" +
+        "• Pays/Ville : " + country + "\n" +
+        "• Catégorie : " + category + "\n" +
+        "• Offre : " + message;
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener,noreferrer");
+      return false;
+    }
+  </script>
+
+</body>
+</html>
